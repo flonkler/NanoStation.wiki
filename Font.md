@@ -2,6 +2,8 @@
 
 The font definition is pretty important to display characters and numbers for score, title or so. Unlike to standard computer fonts, we'll only define the pixels not the paths, where each glyph will take 32 bits (4 Byte) of space. This means all uppercase letters and numbers need 36 * 4 Byte of space which are 144 Byte.
 
+## Font data
+
 First of all we need to define how much space one glyph needs and how many we'll define in general
 ```
 #define FNT_SYMBOLS_COUNT   36
@@ -55,25 +57,41 @@ const byte fnt_data[FNT_SYMBOLS_COUNT][FNT_BYTE_LENGTH] PROGMEM = {
 };
 ```
 
-## Drawing functions
+## Font protocol
 
-Its quite simple to draw text. But keep in mind that there's not much of space for variables. If you're using constant fonts like `"Score:"`, `"Your game title"` or `"Some instructions: abcdef"` consider to save them into _PROGMEM_.
+As I've already mentioned each character consists of 32 bits. Since their width is different, for example `W` needs more space than `I`, they need to contain their specific width.
 
-**Example:**
-```c
-const char str_score[] PROGMEM = "SCORE";
-drawTextPROGMEM(str_score, 0, 0, COLOR_YELLOW);
 ```
+[        PIXEL INFORMATION      ] [     WIDTH     ]
+[             25 bit            ] [     7 bit     ] 
+[ 10001.11011.10101.10001.10001 ] [ 0000101 (= 5) ] = glyph M
+  |     |     |     |     |
+  +-----|-----|-----|-----|----->  X  -  -  -  X
+        +-----|-----|-----|----->  X  X  -  X  X
+              +-----|-----|----->  X  -  X  -  X
+                    +-----|----->  X  -  -  -  X
+                          +----->  X  -  -  -  X
 
-If you want to center your text you can use the `getWidth(const char* text, boolean progmem)` function. It returns the width of the string as `byte`.
-The second parameter of this function needs to be `true` if you're using a string from _PROGMEM_, otherwise choose `false`.
+================================================
+[ 0000000000.111.010.010.010.111 ] [ 0000011 (= 3) ] = glyph I
+   ^^^^^^^^ |   |   |   |   |         
+      |     +---|---|---|---|--->  X  X  X
+      |         +---|---|---|--->  -  X  -
+    unused          +---|---|--->  -  X  -
+                        +---|--->  -  X  -
+                            +--->  X  X  X
 
-**Example:**
-```c
-const char str_score[] PROGMEM = "SCORE";
-byte width_title = getWidth(str_score, true); //width of our string
-drawTextPROGMEM(str_title, (VGAX_WIDTH - width_title) / 2, 0, COLOR_YELLOW);
-```
+===============================================
+[ 00000.1001.1010.1100.1010.1001 ] [ 0000100 (= 4) ] = glyph K
+   ^^^ |    |    |    |    |
+    |  +----|----|----|----|---->  X  -  -  X
+    |       +----|----|----|---->  X  -  X  -
+  unused         +----|----|---->  X  X  -  -
+                      +----|---->  X  -  X  -
+                           +---->  X  -  -  X
+``` 
+
+
 
 
 
