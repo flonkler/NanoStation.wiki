@@ -1,4 +1,4 @@
-## `byte getWidth(const char* text, boolean progmem)`
+#### `byte getWidth(const char* text, boolean progmem)`
 Returns the width of a string. Set `progmem` to true if you want to `text` originates from _PROGMEM_ otherwise choose false.
 
 **Example:**
@@ -9,11 +9,11 @@ byte width_score = getWidth(str_score, true);
 drawTextPROGMEM(str_score, (VGAX_WIDTH - width_score) / 2, 0, COLOR_YELLOW);
 ```
 
-## `byte charWidth(char c)`
+#### `byte charWidth(char c)`
 
 Returns width of a single char. Used by `getWidth()`.
 
-## `void drawTextPROGMEM(const char* text, byte x, byte y, byte color)`
+#### `void drawTextPROGMEM(const char* text, byte x, byte y, byte color)`
 
 Draws text from _PROGMEM_
 
@@ -23,7 +23,7 @@ const char str_title[] PROGMEM = "MY GAME";
 drawTextPROGMEM(str_title, 5, 5, COLOR_WHITE);
 ```
 
-## `void drawText(const char* text, byte x, byte y, byte color)`
+#### `void drawText(const char* text, byte x, byte y, byte color)`
 
 Draws string. Avoid using this function except for variable texts like score points.
 
@@ -45,5 +45,5 @@ while (sl--) {
     scrptr--; //decrease pointer
 }
 
-drawText(scoreStr, 5, 5, COLOR_WHITE);
+drawText(scoreStr, 5, 5, COLOR_WHITE); //draw result
 ```
