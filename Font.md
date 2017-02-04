@@ -14,7 +14,7 @@ First of all we need to define how much space one glyph needs and how many we'll
 
 Generally we're lacking memory space so we **definitely need to** save the pixel information into the _PROGMEM_. Our font data will be saved in this way:
 
-```
+```c
 const byte fnt_data[FNT_SYMBOLS_COUNT][FNT_BYTE_LENGTH] PROGMEM = {
   {0b00000000, 0b00111101, 0b10110111, 0b10000011}, //glyph 0
   {0b00000000, 0b00010110, 0b01001011, 0b10000011}, //glyph 1
@@ -54,4 +54,29 @@ const byte fnt_data[FNT_SYMBOLS_COUNT][FNT_BYTE_LENGTH] PROGMEM = {
   {0b00000000, 0b00111001, 0b01010011, 0b10000011}, //glyph Z
 };
 ```
-I entered these values by hand. If you want to change the appearance of several character, read Font Manipulation.
+
+## Drawing functions
+
+Its quite simple to draw text. But keep in mind that there's not much of space for variables. If you're using constant fonts like `"Score:"`, `"Your game title"` or `"Some instructions: abcdef"` consider to save them into _PROGMEM_.
+
+**Example:**
+```c
+const char str_score[] PROGMEM = "SCORE";
+drawTextPROGMEM(str_score, 0, 0, COLOR_YELLOW);
+```
+
+If you want to center your text you can use the `getWidth(const char* text, boolean progmem)` function. It returns the width of the string as `byte`.
+The second parameter of this function needs to be `true` if you're using a string from _PROGMEM_, otherwise choose `false`.
+
+**Example:**
+```c
+const char str_score[] PROGMEM = "SCORE";
+byte width_title = getWidth(str_score, true); //width of our string
+drawTextPROGMEM(str_title, (VGAX_WIDTH - width_title) / 2, 0, COLOR_YELLOW);
+```
+
+
+
+
+
+
