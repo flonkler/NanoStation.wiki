@@ -1,5 +1,3 @@
-# Font
-
 The font definition is pretty important to display characters and numbers for score, title or so. Unlike to standard computer fonts, we'll only define the pixels not the paths, where each glyph will take 32 bits (4 Byte) of space. This means all uppercase letters and numbers need 36 * 4 Byte of space which are 144 Byte.
 
 ## Font data
