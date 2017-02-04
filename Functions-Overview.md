@@ -9,9 +9,17 @@ byte width_score = getWidth(str_score, true);
 drawTextPROGMEM(str_score, (VGAX_WIDTH - width_score) / 2, 0, COLOR_YELLOW);
 ```
 
+
+***
+
+
 ### `byte charWidth(char c)`
 
 Returns width of a single char. Used by `getWidth()`.
+
+
+***
+
 
 ### `void drawTextPROGMEM(const char* text, byte x, byte y, byte color)`
 
@@ -22,6 +30,10 @@ Draws text from _PROGMEM_
 const char str_title[] PROGMEM = "MY GAME";
 drawTextPROGMEM(str_title, 5, 5, COLOR_WHITE);
 ```
+
+
+***
+
 
 ### `void drawText(const char* text, byte x, byte y, byte color)`
 
