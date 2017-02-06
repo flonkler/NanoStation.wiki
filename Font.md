@@ -1,4 +1,5 @@
-The font definition is pretty important to display characters and numbers for score, title or so. Unlike to standard computer fonts, we'll only define the pixels not the paths, where each glyph will take 32 bits (4 Byte) of space. This means all uppercase letters and numbers need 36 * 4 Byte of space which are 144 Byte.
+The font definition is pretty important to display characters and numbers for score, title or so. Unlike to standard computer fonts, we'll only define the pixels not the paths, where each glyph will take 32 bits (4 Byte) of space.
+This means all uppercase letters and numbers summed up need 36 * 4 Byte of space which are 144 Byte.
 
 ## Font data
 
@@ -87,7 +88,12 @@ As I've already mentioned each character consists of 32 bits. Since their width 
   unused         +----|----|---->  X  X  -  -
                       +----|---->  X  -  X  -
                            +---->  X  -  -  X
-``` 
+```
+
+**Lower case letters:**
+
+The maximum width of a character is limited to 5 because the height is fixed to 5 and the space for pixel information are 25 bits. So it's possible to split the 7 bit long WIDTH field to 3 bit for the actual width and 4 bit for the _OFFSET_.
+This allows you drawing lower case characters like `q`, whose lowest pixel is below the one of the others. I plan to add this feature and pixel information of lower case letters to `fnt_data`. If you want you can even submit your own `fnt_data` so that I can add it to the project and make it usable for other developers.
 
 
 
