@@ -2,7 +2,7 @@ The colour depth of this device is 2 bit. This means there are four different co
 
 **Black (`00`), Yellow (`10`), Blue (`01`), White (`11`)**
 
-In my code I defined them like the following example in order to be easy to understand.
+In my code I defined them like the following example in order to make them easy to use.
 
 ```c
 #define COLOUR_BLACK   0
