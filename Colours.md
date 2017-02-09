@@ -11,5 +11,5 @@ In my code I defined them like the following example in order to make them easy 
 #define COLOUR_WHITE   3
 ```
 
-All drawing function are provided by the VGAX library, you can take a look at all possible functions [here](https://github.com/smaffer/vgax#library-usage)
+All drawing functions are provided by the VGAX library, you can take a look at all possible functions [here](https://github.com/smaffer/vgax#library-usage)
 
